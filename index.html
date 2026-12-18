@@ -17,6 +17,7 @@
       --ok: #22c55e;
       --warn: #f59e0b;
       --danger: #ef4444;
+      --sticky-player-h: 245px;
     }
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
     html, body {
@@ -34,6 +35,7 @@
       margin: 0 auto;
       display: grid;
       gap: 12px;
+      padding-top: var(--sticky-player-h);
     }
     header {
       background: linear-gradient(135deg, #111c33, #0f172a);
@@ -259,6 +261,36 @@
       padding: 6px 9px;
       font-size: 0.75rem;
     }
+
+    /* REPRODUCTOR FIJADO ARRIBA (NUNCA SE MUEVE NI SE QUITA) */
+    .sticky-player {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 60;
+      background: #0b101b;
+      border-bottom: 2px solid var(--accent);
+      padding: 8px 10px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.65);
+      transform: translateZ(0);
+    }
+    .sticky-player-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .sticky-player-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: #e2e8f0;
+    }
     .preview-box {
       background: #070b14;
       border: 1px solid var(--border);
@@ -266,8 +298,11 @@
       overflow: hidden;
       position: relative;
       aspect-ratio: 16 / 9;
-      max-height: 250px;
+      max-height: 210px;
       width: 100%;
+    }
+    @media (min-width: 901px) {
+      .preview-box { max-height: 250px; }
     }
     .preview-box video,
     .preview-box iframe {
@@ -321,7 +356,21 @@
   <script src="https://cdn.jsdelivr.net/npm/hls.js@latest"></script>
 </head>
 <body>
-  <div class="wrap">
+  <!-- REPRODUCTOR FIJADO ARRIBA (NUNCA SE MUEVE NI SE QUITA) -->
+  <div class="sticky-player" id="stickyPlayer">
+    <div class="sticky-player-inner">
+      <div class="sticky-player-bar">
+        <span>📺 Reproductor Fijo DNPlus</span>
+        <span class="preview-mode-tag" id="modoReproTag">AUTO</span>
+      </div>
+      <div class="preview-box">
+        <video id="videoPreview" controls playsinline></video>
+        <iframe id="iframePreview" style="display:none;" allowfullscreen allow="autoplay; fullscreen; encrypted-media; picture-in-picture"></iframe>
+      </div>
+    </div>
+  </div>
+
+  <div class="wrap" id="appWrap">
     <header>
       <div>
         <h1>DNPlus • Acortador y Buscador Libre IPTV</h1>
@@ -474,17 +523,11 @@
         <div class="results" id="listaResultados"></div>
       </section>
 
-      <!-- COLUMNA DERECHA: VISTA PREVIA UNIVERSAL + ACORTADOR DNPLUS Y TV.JSON -->
+      <!-- COLUMNA DERECHA: ACORTADOR DNPLUS Y TV.JSON -->
       <section class="panel">
         <h2>
-          <span>2. Vista Previa Universal y Acortador DNPlus</span>
-          <span class="preview-mode-tag" id="modoReproTag">AUTO</span>
+          <span>2. Acortador DNPlus y tv.json</span>
         </h2>
-
-        <div class="preview-box">
-          <video id="videoPreview" controls playsinline></video>
-          <iframe id="iframePreview" style="display:none;" allowfullscreen allow="autoplay; fullscreen; encrypted-media; picture-in-picture"></iframe>
-        </div>
 
         <div class="row-3">
           <div>
@@ -596,6 +639,14 @@
     let catalogoCanales = [];
     let canalesGuardados = cargarGuardados();
     let hlsInstance = null;
+
+    function ajustarEspacioReproductorFijo() {
+      const box = document.getElementById("stickyPlayer");
+      const wrap = document.getElementById("appWrap");
+      if (!box || !wrap) return;
+      const h = Math.ceil(box.getBoundingClientRect().height) + 8;
+      document.documentElement.style.setProperty("--sticky-player-h", `${h}px`);
+    }
 
     function cargarGuardados() {
       try {
@@ -736,7 +787,6 @@
       return encontrados;
     }
 
-    // Servidor M3U (Usuario + Contraseña)
     function construirUrlServidorM3u() {
       const host = (document.getElementById("srvHost").value || "http://servidor.com:8080").trim().replace(/\/+$/, "");
       const user = encodeURIComponent((document.getElementById("srvUser").value || "usuario").trim());
@@ -850,7 +900,6 @@
       });
     }
 
-    // Reproductor universal: MP4, M3U8, Numérico, YouTube, Web, Ok.ru, Vimeo, Downloader
     function transformarEmbedUniversal(url) {
       const u = String(url || "").trim();
       const yt = u.match(/(?:youtube\.com\/(?:watch\?v=|embed\/|live\/|shorts\/)|youtu\.be\/)([A-Za-z0-9_-]{11})/);
@@ -1003,7 +1052,6 @@
         .replace(/"/g, "&quot;");
     }
 
-    // Eventos UI
     document.getElementById("btnCargarListas").onclick = cargarTodasLasListas;
     document.getElementById("filtroPais").onchange = (e) => {
       document.querySelectorAll("#chipsPaises .chip").forEach(ch => ch.classList.toggle("active", ch.dataset.pais === e.target.value));
@@ -1185,6 +1233,16 @@
       }
     };
 
+    const roSticky = (typeof ResizeObserver !== "undefined")
+      ? new ResizeObserver(() => ajustarEspacioReproductorFijo())
+      : null;
+    if (roSticky && document.getElementById("stickyPlayer")) {
+      roSticky.observe(document.getElementById("stickyPlayer"));
+    }
+    window.addEventListener("resize", ajustarEspacioReproductorFijo);
+    window.addEventListener("load", ajustarEspacioReproductorFijo);
+
+    ajustarEspacioReproductorFijo();
     renderGuardados();
     actualizarEnlaceCortoPreview();
     actualizarPreviewServidorM3u();
