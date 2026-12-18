@@ -2,259 +2,259 @@
 <html lang="es">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>DNPlus • Acortador y Buscador IPTV Latino</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>DNPlus • Panel & Acortador TV</title>
   <style>
     :root {
-      --bg: #0b101b;
-      --card: #131b2e;
-      --card-2: #19233c;
-      --border: #263456;
-      --text: #f1f5f9;
+      --bg: #070b14;
+      --card: #0e1526;
+      --card-2: #16223b;
+      --border: rgba(148, 163, 184, 0.18);
+      --text: #f8fafc;
       --muted: #94a3b8;
-      --accent: #00e5ff;
-      --accent-2: #3b82f6;
-      --ok: #22c55e;
-      --warn: #f59e0b;
-      --danger: #ef4444;
+      --accent: #22d3ee;
+      --accent-2: #2563eb;
+      --ok: #16a34a;
+      --warn: #d97706;
+      --danger: #dc2626;
     }
-    * { box-sizing: border-box; }
-    body {
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    html, body {
       margin: 0;
-      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      padding: 0;
       background: var(--bg);
       color: var(--text);
-      padding: 14px;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
     }
     .wrap {
-      max-width: 1180px;
+      width: 100%;
+      max-width: 480px;
       margin: 0 auto;
-      display: grid;
-      gap: 14px;
+      padding: 10px 10px 28px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
     }
     header {
-      background: linear-gradient(135deg, #111c33, #0f172a);
+      background: linear-gradient(135deg, #101b32, #0b1222);
       border: 1px solid var(--border);
       border-radius: 14px;
-      padding: 14px 16px;
+      padding: 11px 12px;
       display: flex;
-      flex-wrap: wrap;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .head-top {
+      display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
+      gap: 8px;
     }
     header h1 {
       margin: 0;
-      font-size: 1.18rem;
+      font-size: 1rem;
       color: var(--accent);
-      letter-spacing: 0.3px;
+      font-weight: 900;
     }
     header p {
-      margin: 3px 0 0;
-      font-size: 0.83rem;
+      margin: 0;
+      font-size: 0.74rem;
       color: var(--muted);
+      line-height: 1.3;
     }
-    .badge-free {
-      background: rgba(34, 197, 94, 0.14);
+    .badge-sync {
+      background: rgba(34, 197, 94, 0.15);
       border: 1px solid rgba(34, 197, 94, 0.45);
       color: #86efac;
-      font-size: 0.78rem;
-      font-weight: 700;
-      padding: 6px 10px;
+      font-size: 0.68rem;
+      font-weight: 800;
+      padding: 3px 8px;
       border-radius: 999px;
+      white-space: nowrap;
     }
-    .grid-main {
+    .tabs {
       display: grid;
-      grid-template-columns: 1.1fr 0.9fr;
-      gap: 14px;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
     }
-    @media (max-width: 900px) {
-      .grid-main { grid-template-columns: 1fr; }
+    .tab-btn {
+      background: var(--card);
+      color: var(--muted);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px 6px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .tab-btn.active {
+      background: linear-gradient(135deg, var(--accent-2), var(--accent));
+      color: #05101d;
+      border-color: transparent;
     }
     .panel {
       background: var(--card);
       border: 1px solid var(--border);
       border-radius: 14px;
-      padding: 14px;
-      display: flex;
+      padding: 11px;
+      display: none;
       flex-direction: column;
-      gap: 12px;
+      gap: 9px;
     }
-    .panel h2 {
-      margin: 0;
-      font-size: 1rem;
-      color: #e2e8f0;
+    .panel.active { display: flex; }
+    .panel-title {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 8px;
-    }
-    .row {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 10px;
-    }
-    .row-3 {
-      display: grid;
-      grid-template-columns: 1.2fr 1fr 0.8fr;
-      gap: 10px;
-    }
-    @media (max-width: 600px) {
-      .row, .row-3 { grid-template-columns: 1fr; }
+      font-size: 0.88rem;
+      font-weight: 800;
     }
     label {
       display: block;
-      font-size: 0.78rem;
+      font-size: 0.72rem;
       color: var(--muted);
-      margin-bottom: 4px;
-      font-weight: 600;
+      margin-bottom: 3px;
+      font-weight: 700;
     }
-    input, select, textarea {
+    input, select {
       width: 100%;
       background: var(--card-2);
       color: var(--text);
       border: 1px solid var(--border);
       border-radius: 10px;
-      padding: 9px 11px;
-      font-size: 0.9rem;
+      padding: 8px 10px;
+      font-size: 0.85rem;
       outline: none;
     }
-    input:focus, select:focus, textarea:focus {
-      border-color: var(--accent);
+    input:focus, select:focus { border-color: var(--accent); }
+    .row-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+    .row-code {
+      display: grid;
+      grid-template-columns: 1.3fr 0.7fr;
+      gap: 8px;
     }
     .chips {
       display: flex;
-      flex-wrap: wrap;
       gap: 6px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+      scrollbar-width: none;
     }
+    .chips::-webkit-scrollbar { display: none; }
     .chip {
-      background: #1b2744;
+      flex: 0 0 auto;
+      background: var(--card-2);
       color: #cbd5e1;
-      border: 1px solid #2d3e66;
+      border: 1px solid var(--border);
       border-radius: 999px;
       padding: 5px 10px;
-      font-size: 0.76rem;
+      font-size: 0.72rem;
+      font-weight: 700;
       cursor: pointer;
-      transition: 0.15s;
-      user-select: none;
     }
-    .chip:hover { border-color: var(--accent); color: #fff; }
     .chip.active {
       background: var(--accent);
-      color: #06121e;
+      color: #05101d;
       border-color: var(--accent);
-      font-weight: 700;
     }
     .btns {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 7px;
     }
     button {
       background: var(--accent-2);
       color: #fff;
       border: none;
       border-radius: 10px;
-      padding: 9px 13px;
-      font-size: 0.85rem;
-      font-weight: 700;
+      padding: 9px 10px;
+      font-size: 0.8rem;
+      font-weight: 800;
       cursor: pointer;
-      transition: 0.15s;
     }
-    button:hover { filter: brightness(1.1); }
-    button.sec { background: #243252; color: #e2e8f0; border: 1px solid #354873; }
-    button.ok { background: #16a34a; }
-    button.warn { background: #d97706; }
-    button.danger { background: #dc2626; }
+    button.sec { background: var(--card-2); color: #e2e8f0; border: 1px solid var(--border); }
+    button.ok { background: var(--ok); }
+    button.warn { background: var(--warn); }
+    button.danger { background: var(--danger); }
+    .full { grid-column: 1 / -1; }
     .status {
-      font-size: 0.82rem;
+      font-size: 0.75rem;
       color: #93c5fd;
-      background: rgba(59, 130, 246, 0.12);
-      border: 1px solid rgba(59, 130, 246, 0.3);
-      padding: 8px 10px;
+      background: rgba(37, 99, 235, 0.14);
+      border: 1px solid rgba(59, 130, 246, 0.35);
+      padding: 7px 9px;
       border-radius: 10px;
+      line-height: 1.35;
     }
-    .results {
-      max-height: 440px;
+    .preview-box {
+      background: #000;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+    }
+    video {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      display: block;
+      background: #000;
+    }
+    .short-box {
+      background: #060b14;
+      border: 1px dashed var(--accent);
+      border-radius: 10px;
+      padding: 8px 10px;
+      font-family: ui-monospace, monospace;
+      font-size: 0.76rem;
+      color: #67e8f9;
+      word-break: break-all;
+    }
+    .list {
+      max-height: 360px;
       overflow-y: auto;
       display: flex;
       flex-direction: column;
-      gap: 8px;
-      padding-right: 4px;
+      gap: 7px;
     }
     .item {
       background: var(--card-2);
       border: 1px solid var(--border);
       border-radius: 10px;
-      padding: 10px;
+      padding: 9px;
       display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-    }
-    .item-info {
-      flex: 1 1 250px;
-      min-width: 0;
+      flex-direction: column;
+      gap: 6px;
     }
     .item-title {
-      font-weight: 700;
-      font-size: 0.9rem;
-      color: #f8fafc;
+      font-size: 0.84rem;
+      font-weight: 800;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
     }
     .item-meta {
-      font-size: 0.75rem;
+      font-size: 0.7rem;
       color: var(--muted);
-      margin-top: 2px;
     }
     .item-url {
-      font-size: 0.72rem;
+      font-size: 0.68rem;
       color: #7dd3fc;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
-      margin-top: 2px;
     }
     .item-actions {
       display: flex;
-      gap: 6px;
+      gap: 5px;
       flex-wrap: wrap;
     }
     .item-actions button {
-      padding: 6px 9px;
-      font-size: 0.76rem;
-    }
-    .preview-box {
-      background: #070b14;
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      overflow: hidden;
-    }
-    video {
-      width: 100%;
-      max-height: 220px;
-      background: #000;
-      display: block;
-    }
-    .short-box {
-      background: #0d1526;
-      border: 1px dashed var(--accent);
-      border-radius: 10px;
-      padding: 10px;
-      font-family: monospace;
-      font-size: 0.85rem;
-      color: #67e8f9;
-      word-break: break-all;
-    }
-    .saved-list {
-      max-height: 250px;
-      overflow-y: auto;
-      display: flex;
-      flex-direction: column;
-      gap: 7px;
+      padding: 5px 8px;
+      font-size: 0.72rem;
+      flex: 1;
     }
   </style>
   <script src="https://cdn.jsdelivr.net/npm/hls.js@latest"></script>
@@ -262,193 +262,154 @@
 <body>
   <div class="wrap">
     <header>
-      <div>
-        <h1>DNPlus • Acortador y Buscador Libre IPTV</h1>
-        <p>Búsqueda libre en Sudamérica, México, Centroamérica y España • Filtro automático: SIN canales en inglés</p>
+      <div class="head-top">
+        <h1>DNPlus Panel TV</h1>
+        <span class="badge-sync" id="estadoSyncApp">Sync app_dnplus_tv</span>
       </div>
-      <span class="badge-free">🚫 Inglés bloqueado • 100% Latino / Español / Brasil</span>
+      <p>Acortador y buscador IPTV móvil • Sin canales en inglés • Envía directo a app_dnplus_tv.html</p>
     </header>
 
-    <div class="grid-main">
-      <!-- COLUMNA IZQUIERDA: BUSCADOR LIBRE IPTV -->
-      <section class="panel">
-        <h2>
-          <span>1. Buscador Libre IPTV (Sin Inglés)</span>
-          <span id="contadorResultados" style="font-size:0.8rem;color:var(--accent);">0 canales</span>
-        </h2>
-
-        <div class="row">
-          <div>
-            <label for="filtroPais">País / Región</label>
-            <select id="filtroPais">
-              <option value="ALL">🌎 Todos los países (Sin inglés - Ideal Deportes)</option>
-              <optgroup label="Países Sudamérica">
-                <option value="py">🇵🇾 Paraguay</option>
-                <option value="ar">🇦🇷 Argentina</option>
-                <option value="pe">🇵🇪 Perú</option>
-                <option value="co">🇨🇴 Colombia</option>
-                <option value="ec">🇪🇨 Ecuador</option>
-                <option value="br">🇧🇷 Brasil</option>
-                <option value="cl">🇨🇱 Chile</option>
-                <option value="bo">🇧🇴 Bolivia</option>
-                <option value="ve">🇻🇪 Venezuela</option>
-                <option value="uy">🇺🇾 Uruguay</option>
-              </optgroup>
-              <optgroup label="Norte y Centroamérica">
-                <option value="mx">🇲🇽 México</option>
-                <option value="pa">🇵🇦 Panamá</option>
-                <option value="sv">🇸🇻 El Salvador</option>
-                <option value="cr">🇨🇷 Costa Rica</option>
-              </optgroup>
-              <optgroup label="Europa">
-                <option value="es">🇪🇸 España</option>
-              </optgroup>
-            </select>
-          </div>
-
-          <div>
-            <label for="filtroCategoria">Categoría</label>
-            <select id="filtroCategoria">
-              <option value="all">📺 Todas las categorías</option>
-              <option value="novelas">💖 Novelas</option>
-              <option value="deportes">⚽ Deportes (Todos los países)</option>
-              <option value="peliculas">🎬 Películas y series</option>
-              <option value="cine_premium">🍿 Cine premium</option>
-              <option value="canales_premium">⭐ Canales premium</option>
-              <option value="entretenimientos">🎭 Entretenimientos</option>
-              <option value="musica">🎵 Música</option>
-              <option value="animados">🧸 Animados</option>
-              <option value="otros">📡 Otros / Todo</option>
-            </select>
-          </div>
-        </div>
-
-        <div>
-          <label>Acceso rápido por categoría</label>
-          <div class="chips" id="chipsCategorias">
-            <span class="chip active" data-cat="all">Todo</span>
-            <span class="chip" data-cat="novelas">Novelas</span>
-            <span class="chip" data-cat="deportes">Deportes</span>
-            <span class="chip" data-cat="peliculas">Películas y series</span>
-            <span class="chip" data-cat="cine_premium">Cine premium</span>
-            <span class="chip" data-cat="canales_premium">Canales premium</span>
-            <span class="chip" data-cat="entretenimientos">Entretenimientos</span>
-            <span class="chip" data-cat="musica">Música</span>
-            <span class="chip" data-cat="animados">Animados</span>
-            <span class="chip" data-cat="otros">Otros</span>
-          </div>
-        </div>
-
-        <div>
-          <label>Acceso rápido por país (clic para filtrar o buscar en todos)</label>
-          <div class="chips" id="chipsPaises">
-            <span class="chip active" data-pais="ALL">🌎 Todos</span>
-            <span class="chip" data-pais="py">Paraguay</span>
-            <span class="chip" data-pais="ar">Argentina</span>
-            <span class="chip" data-pais="pe">Perú</span>
-            <span class="chip" data-pais="co">Colombia</span>
-            <span class="chip" data-pais="ec">Ecuador</span>
-            <span class="chip" data-pais="br">Brasil</span>
-            <span class="chip" data-pais="cl">Chile</span>
-            <span class="chip" data-pais="bo">Bolivia</span>
-            <span class="chip" data-pais="ve">Venezuela</span>
-            <span class="chip" data-pais="uy">Uruguay</span>
-            <span class="chip" data-pais="mx">México</span>
-            <span class="chip" data-pais="pa">Panamá</span>
-            <span class="chip" data-pais="sv">El Salvador</span>
-            <span class="chip" data-pais="cr">Costa Rica</span>
-            <span class="chip" data-pais="es">España</span>
-          </div>
-        </div>
-
-        <div class="row">
-          <div>
-            <label for="textoBusqueda">Buscar por nombre libre (ej: Tigo, ESPN, TyC, Novelas, Telefe...)</label>
-            <input type="text" id="textoBusqueda" placeholder="Escribe cualquier canal o palabra..." />
-          </div>
-          <div style="display:flex;align-items:flex-end;gap:8px;">
-            <button id="btnCargarListas" style="width:100%;">🔄 Cargar / Actualizar Canales</button>
-          </div>
-        </div>
-
-        <div class="status" id="estadoBuscador">
-          Listo. Pulsa <b>Cargar / Actualizar Canales</b> o elige un país/categoría. Se filtran automáticamente los canales en inglés.
-        </div>
-
-        <div class="results" id="listaResultados"></div>
-      </section>
-
-      <!-- COLUMNA DERECHA: VISTA PREVIA + ACORTADOR DNPLUS Y TV.JSON -->
-      <section class="panel">
-        <h2><span>2. Vista Previa y Acortador DNPlus</span></h2>
-
-        <div class="preview-box">
-          <video id="videoPreview" controls playsinline></video>
-        </div>
-
-        <div class="row-3">
-          <div>
-            <label for="canalNombre">Nombre del canal</label>
-            <input type="text" id="canalNombre" placeholder="Ej: SOL TV" />
-          </div>
-          <div>
-            <label for="canalCatGuardar">Categoría en app</label>
-            <select id="canalCatGuardar">
-              <option value="otros">Otros / Todo</option>
-              <option value="novelas">Novelas</option>
-              <option value="deportes">Deportes</option>
-              <option value="peliculas">Películas y series</option>
-              <option value="cine_premium">Cine premium</option>
-              <option value="canales_premium">Canales premium</option>
-              <option value="entretenimientos">Entretenimientos</option>
-              <option value="musica">Música</option>
-              <option value="animados">Animados</option>
-            </select>
-          </div>
-          <div>
-            <label for="canalCodigo">Código (#)</label>
-            <input type="text" id="canalCodigo" placeholder="1" />
-          </div>
-        </div>
-
-        <div class="row">
-          <div>
-            <label for="canalPassword">Clave (6 caracteres)</label>
-            <div style="display:flex;gap:6px;">
-              <input type="text" id="canalPassword" maxlength="6" placeholder="G2F7GS" />
-              <button type="button" class="sec" id="btnGenPass" title="Generar clave">🎲</button>
-            </div>
-          </div>
-          <div>
-            <label for="canalPaisGuardar">País</label>
-            <input type="text" id="canalPaisGuardar" placeholder="Paraguay, Argentina, Deportes..." />
-          </div>
-        </div>
-
-        <div>
-          <label for="canalUrl">Enlace real (.m3u8 / .mp4 / stream)</label>
-          <input type="text" id="canalUrl" placeholder="https://..." />
-        </div>
-
-        <div class="short-box" id="enlaceAcortadoPreview">
-          http://dnplustv.nd/CANAL/CLAVE6/1
-        </div>
-
-        <div class="btns">
-          <button class="ok" id="btnGuardarCanal">💾 Guardar / Actualizar en Lista</button>
-          <button class="sec" id="btnCopiarCorto">📋 Copiar Enlace Corto</button>
-          <button class="warn" id="btnCopiarTvJson">📦 Copiar tv.json</button>
-          <button class="sec" id="btnExportarApp">📲 Copiar JSON App</button>
-        </div>
-
-        <h2>
-          <span>Canales Guardados (<span id="totalGuardados">0</span>)</span>
-          <button type="button" class="sec" id="btnImportarJson" style="padding:4px 8px;font-size:0.75rem;">📥 Pegar tv.json</button>
-        </h2>
-
-        <div class="saved-list" id="listaGuardados"></div>
-      </section>
+    <div class="tabs">
+      <button type="button" class="tab-btn active" data-tab="panel">🎛 Panel</button>
+      <button type="button" class="tab-btn" data-tab="buscar">📡 Buscar</button>
+      <button type="button" class="tab-btn" data-tab="guardados">💾 Lista (<span id="totalGuardadosTab">0</span>)</button>
     </div>
+
+    <!-- PESTAÑA 1: PANEL / ACORTADOR -->
+    <section class="panel active" id="tab-panel">
+      <div class="preview-box">
+        <video id="videoPreview" controls playsinline></video>
+      </div>
+
+      <div>
+        <label for="canalNombre">Nombre del canal</label>
+        <input type="text" id="canalNombre" placeholder="Ej: SOL TV" />
+      </div>
+
+      <div class="row-code">
+        <div>
+          <label for="canalCatGuardar">Categoría en app_dnplus_tv</label>
+          <select id="canalCatGuardar">
+            <option value="entretenimientos">Entretenimientos</option>
+            <option value="deportes">Deportes</option>
+            <option value="novelas">Novelas</option>
+            <option value="peliculas_series">Cine y series</option>
+            <option value="canales_premium">Canales premium</option>
+            <option value="musica">Música</option>
+            <option value="animados">Animados</option>
+            <option value="culturas">Culturas</option>
+            <option value="drama">Drama</option>
+          </select>
+        </div>
+        <div>
+          <label for="canalCodigo"># Código</label>
+          <input type="text" id="canalCodigo" placeholder="1" />
+        </div>
+      </div>
+
+      <div class="row-2">
+        <div>
+          <label for="canalPassword">Clave (6)</label>
+          <div style="display:flex;gap:5px;">
+            <input type="text" id="canalPassword" maxlength="6" placeholder="G2F7GS" />
+            <button type="button" class="sec" id="btnGenPass" style="padding:0 9px;">🎲</button>
+          </div>
+        </div>
+        <div>
+          <label for="canalPaisGuardar">País</label>
+          <input type="text" id="canalPaisGuardar" placeholder="Paraguay" />
+        </div>
+      </div>
+
+      <div>
+        <label for="canalUrl">URL real (.m3u8 / .mp4 / stream)</label>
+        <input type="text" id="canalUrl" placeholder="https://..." />
+      </div>
+
+      <div class="short-box" id="enlaceAcortadoPreview">
+        http://dnplustv.nd/CANAL/CLAVE6/1
+      </div>
+
+      <div class="btns">
+        <button type="button" class="ok" id="btnGuardarCanal">💾 Guardar y Sync</button>
+        <button type="button" class="sec" id="btnEnviarApp">📺 Abrir en TV</button>
+        <button type="button" class="sec" id="btnCopiarCorto">📋 Enlace Corto</button>
+        <button type="button" class="warn" id="btnCopiarTvJson">📦 Copiar tv.json</button>
+        <button type="button" class="sec full" id="btnImportarJson">📥 Importar tv.json</button>
+      </div>
+    </section>
+
+    <!-- PESTAÑA 2: BUSCADOR -->
+    <section class="panel" id="tab-buscar">
+      <div class="panel-title">
+        <span>Buscador IPTV (Sin inglés)</span>
+        <span id="contadorResultados" style="color:var(--accent);font-size:0.78rem;">0</span>
+      </div>
+
+      <div class="row-2">
+        <div>
+          <label for="filtroPais">País</label>
+          <select id="filtroPais">
+            <option value="ALL">🌎 Todos (Lat/ES/BR)</option>
+            <option value="py">🇵🇾 Paraguay</option>
+            <option value="ar">🇦🇷 Argentina</option>
+            <option value="pe">🇵🇪 Perú</option>
+            <option value="co">🇨🇴 Colombia</option>
+            <option value="ec">🇪🇨 Ecuador</option>
+            <option value="br">🇧🇷 Brasil</option>
+            <option value="cl">🇨🇱 Chile</option>
+            <option value="bo">🇧🇴 Bolivia</option>
+            <option value="ve">🇻🇪 Venezuela</option>
+            <option value="uy">🇺🇾 Uruguay</option>
+            <option value="mx">🇲🇽 México</option>
+            <option value="pa">🇵🇦 Panamá</option>
+            <option value="sv">🇸🇻 El Salvador</option>
+            <option value="cr">🇨🇷 Costa Rica</option>
+            <option value="es">🇪🇸 España</option>
+          </select>
+        </div>
+        <div>
+          <label for="filtroCategoria">Categoría</label>
+          <select id="filtroCategoria">
+            <option value="all">Todas</option>
+            <option value="deportes">Deportes</option>
+            <option value="novelas">Novelas</option>
+            <option value="peliculas_series">Cine y series</option>
+            <option value="canales_premium">Canales premium</option>
+            <option value="entretenimientos">Entretenimientos</option>
+            <option value="musica">Música</option>
+            <option value="animados">Animados</option>
+            <option value="culturas">Culturas</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="chips" id="chipsCategorias">
+        <span class="chip active" data-cat="all">Todo</span>
+        <span class="chip" data-cat="deportes">Deportes</span>
+        <span class="chip" data-cat="novelas">Novelas</span>
+        <span class="chip" data-cat="peliculas_series">Cine</span>
+        <span class="chip" data-cat="musica">Música</span>
+        <span class="chip" data-cat="animados">Animados</span>
+      </div>
+
+      <div style="display:flex;gap:6px;">
+        <input type="text" id="textoBusqueda" placeholder="Buscar canal (Tigo, ESPN, Telefe...)" />
+        <button type="button" id="btnCargarListas" style="white-space:nowrap;">🔄 Cargar</button>
+      </div>
+
+      <div class="status" id="estadoBuscador">Listo para cargar canales sin inglés.</div>
+      <div class="list" id="listaResultados"></div>
+    </section>
+
+    <!-- PESTAÑA 3: GUARDADOS -->
+    <section class="panel" id="tab-guardados">
+      <div class="panel-title">
+        <span>Guardados (<span id="totalGuardados">0</span>)</span>
+        <button type="button" class="ok" id="btnSyncTodoApp" style="padding:5px 9px;font-size:0.74rem;">⚡ Sync Todo</button>
+      </div>
+      <div class="list" id="listaGuardados"></div>
+    </section>
   </div>
 
   <script>
@@ -476,11 +437,17 @@
       "https://iptv-org.github.io/iptv/categories/series.m3u",
       "https://iptv-org.github.io/iptv/categories/entertainment.m3u",
       "https://iptv-org.github.io/iptv/categories/music.m3u",
-      "https://iptv-org.github.io/iptv/categories/animation.m3u",
-      "https://iptv-org.github.io/iptv/categories/kids.m3u"
+      "https://iptv-org.github.io/iptv/categories/animation.m3u"
     ];
 
     const STORAGE_KEY = "dnplus_canales_v2";
+    const APP_SYNC_KEY = "dnplus_panel_tv_sync_v1";
+    const APP_TV_URL = "./app_dnplus_tv.html";
+
+    const tvChannel = (typeof BroadcastChannel !== "undefined")
+      ? new BroadcastChannel("dnplus_tv_canal_v1")
+      : null;
+
     let catalogoCanales = [];
     let canalesGuardados = cargarGuardados();
     let hlsInstance = null;
@@ -489,22 +456,69 @@
       try {
         const raw = localStorage.getItem(STORAGE_KEY);
         if (raw) return JSON.parse(raw);
-      } catch (e) {}
+      } catch (_e) {}
       return [
-        { codigo: "1", nombre: "SOL TV", categoria: "otros", pais: "Paraguay", password: "G2F7GS", url: "https://cdn.streamhispanatv.net:3409/live/soltvlive.m3u8" },
+        { codigo: "1", nombre: "SOL TV", categoria: "entretenimientos", pais: "Paraguay", password: "G2F7GS", url: "https://cdn.streamhispanatv.net:3409/live/soltvlive.m3u8" },
         { codigo: "2", nombre: "El Ocho TV", categoria: "entretenimientos", pais: "España", password: "FMLFQ5", url: "https://g2.mc-hor.transport.edge-access.net/a05/ngrp:elochotv-100168_all/Playlist.m3u8?sense=true" },
         { codigo: "3", nombre: "OnlyMex", categoria: "entretenimientos", pais: "México", password: "HP4L8S", url: "https://channel01-onlymex.akamaized.net/hls/live/2022749/event01/index.m3u8" },
         { codigo: "4", nombre: "América", categoria: "entretenimientos", pais: "Perú", password: "HKKX6J", url: "https://prepublish.f.qaotic.net/a07/americahls-100056/playlist_720p.m3u8" },
-        { codigo: "5", nombre: "Canal 26", categoria: "otros", pais: "Argentina", password: "CZZCC2", url: "https://stream-gtlc.telecentro.net.ar/hls/canal26hls/main.m3u8" },
+        { codigo: "5", nombre: "Canal 26", categoria: "culturas", pais: "Argentina", password: "CZZCC2", url: "https://stream-gtlc.telecentro.net.ar/hls/canal26hls/main.m3u8" },
         { codigo: "6", nombre: "Telemax", categoria: "entretenimientos", pais: "Argentina", password: "JLY6Y9", url: "https://stream-gtlc.telecentro.net.ar/hls/telemaxhls/main.m3u8" },
         { codigo: "7", nombre: "RCN Novelas", categoria: "novelas", pais: "Colombia", password: "6TFJBM", url: "https://cdnlive.klicgo.net/rcnnovelas/live/playlist.m3u8" },
         { codigo: "8", nombre: "ToDoNovelas", categoria: "novelas", pais: "España", password: "WLCGYG", url: "https://dtsszjrztq9ti.cloudfront.net/v1/master/3722c60a815c199d9c0ef36c5b73da68a62b09d1/cc-yshah5p4v45g1/ToDoNovelas_ES.m3u8" }
       ];
     }
 
-    function salvarGuardados() {
+    function construirMapaTvJson() {
+      const mapa = {};
+      canalesGuardados
+        .slice()
+        .sort((a, b) => Number(a.codigo) - Number(b.codigo))
+        .forEach(item => {
+          mapa[String(item.codigo)] = {
+            nombre: item.nombre,
+            categoria: item.categoria || "entretenimientos",
+            pais: item.pais || "Latino",
+            password: item.password,
+            url: item.url
+          };
+        });
+      return mapa;
+    }
+
+    function sincronizarConAppTv(canalDestacado = null, accion = "SYNC_LISTA") {
+      const payload = {
+        type: "DNPLUS_PANEL_TV_SYNC",
+        accion,
+        tvJson: construirMapaTvJson(),
+        canales: canalesGuardados,
+        canalDestacado,
+        ts: Date.now()
+      };
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(canalesGuardados));
+        localStorage.setItem(APP_SYNC_KEY, JSON.stringify(payload));
+      } catch (_e) {}
+
+      if (tvChannel) {
+        try { tvChannel.postMessage(payload); } catch (_e) {}
+      }
+      document.querySelectorAll("iframe").forEach(frame => {
+        try { frame.contentWindow?.postMessage(payload, "*"); } catch (_e) {}
+      });
+      if (window.opener && !window.opener.closed) {
+        try { window.opener.postMessage(payload, "*"); } catch (_e) {}
+      }
+
+      const badge = document.getElementById("estadoSyncApp");
+      badge.textContent = "Sync OK";
+      setTimeout(() => { badge.textContent = "Sync app_dnplus_tv"; }, 1600);
+    }
+
+    function salvarGuardados(canalDestacado = null, accion = "SYNC_LISTA") {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(canalesGuardados));
       renderGuardados();
+      sincronizarConAppTv(canalDestacado, accion);
     }
 
     function generarClave6() {
@@ -516,31 +530,24 @@
 
     function esCanalEnIngles(nombre, meta, url) {
       const texto = `${nombre} ${meta} ${url}`.toLowerCase();
-      // Bloquea etiquetas explícitas de inglés o países angloparlantes
       if (/\b(english|ingles|inglés|eng|en-us|en-gb|en-ca|en-au)\b/i.test(texto)) return true;
       if (/\[(en|eng|us|uk|ca|au)\]|\((en|eng|english|us|uk)\)/i.test(texto)) return true;
       if (/tvg-language="eng"|tvg-language="en"|tvg-country="(us|gb|uk|ca|au|nz|ie)"/i.test(meta)) return true;
-      // Si viene de listas globales sin país latino/iberoamericano y tiene palabras típicas en inglés
-      const tienePaisHispanoBrasil = /(paraguay|argentina|peru|perú|colombia|ecuador|brasil|brazil|chile|bolivia|venezuela|uruguay|mexico|méxico|panama|panamá|salvador|costa rica|espana|españa|latino|espanol|español|portugues|português|tigo|tyc|espn sur|espn deportes|fox sports|win sports|gol peru|directv|telefe|eltrece|caracol|rcn|univision|telemundo|azteca|televisa|las estrellas|tlnovelas|pasiones|band|globo|sbt|record)/i.test(texto);
-      const palabrasIngles = /\b(news|sports|movies|kids|music|channel|network|america|usa|uk|canada|australia|bbc|cnn|nbc|cbs|abc|fox news|sky sports|bt sport|tnt sports uk)\b/i.test(texto);
-      if (!tienePaisHispanoBrasil && palabrasIngles) return true;
-      return false;
+      const tieneHispanoBrasil = /(paraguay|argentina|peru|perú|colombia|ecuador|brasil|brazil|chile|bolivia|venezuela|uruguay|mexico|méxico|panama|panamá|salvador|costa rica|espana|españa|latino|espanol|español|portugues|português|tigo|tyc|espn sur|fox sports|win sports|telefe|eltrece|caracol|rcn|tlnovelas|globo|sbt)/i.test(texto);
+      const palabrasIngles = /\b(news|sports|movies|kids|music|channel|network|america|usa|uk|canada|australia|bbc|cnn|nbc|cbs|abc|fox news)\b/i.test(texto);
+      return !tieneHispanoBrasil && palabrasIngles;
     }
 
     function detectarCategoria(nombre, groupTitle) {
       const t = `${nombre} ${groupTitle}`.toLowerCase();
-      if (/novela|tlnovelas|pasiones|rcn novelas|todonovelas|corazon|drama/i.test(t)) return "novelas";
-      if (/sport|deporte|futbol|fútbol|gol|tigo|tyc|espn|fox sports|win sports|cdf|tnt sports|directv|dazn|marca|beinsports|ligapro/i.test(t)) return "deportes";
-      if (/cine|hbo|star|cinemax|golden|paramount|universal|studio|tnt|space|amc|axn|warner|sony|fx|mpelicula|pelicula|película/i.test(t)) {
-        if (/hbo|star|cinemax|golden|paramount|universal|premium/i.test(t)) return "cine_premium";
-        return "peliculas";
-      }
-      if (/pelicula|película|movie|series|serie|cinema/i.test(t)) return "peliculas";
-      if (/premium|vip|plus|star\+|disney|netflix|max/i.test(t)) return "canales_premium";
-      if (/music|música|musica|mtv|htv|vh1|telehit|bandamax|kpop|concert|radio/i.test(t)) return "musica";
-      if (/kids|infantil|animado|cartoon|nickelodeon|nick|disney|discovery kids|toon|anime|boing|clan/i.test(t)) return "animados";
-      if (/entreten|variety|variedades|show|comedy|comedia|tlc|discovery|history|natgeo|animal|hogar|cocina|telefe|caracol|rcn|televisa|azteca|americatv/i.test(t)) return "entretenimientos";
-      return "otros";
+      if (/novela|tlnovelas|pasiones|rcn novelas|todonovelas/i.test(t)) return "novelas";
+      if (/sport|deporte|futbol|fútbol|gol|tigo|tyc|espn|fox sports|win sports|directv/i.test(t)) return "deportes";
+      if (/cine|hbo|cinemax|golden|pelicula|película|movie|series|serie/i.test(t)) return "peliculas_series";
+      if (/premium|vip|plus|max/i.test(t)) return "canales_premium";
+      if (/music|música|musica|mtv|htv|radio/i.test(t)) return "musica";
+      if (/kids|infantil|animado|cartoon|nickelodeon|disney|anime/i.test(t)) return "animados";
+      if (/cultur|document|historia|history|natgeo|noticias/i.test(t)) return "culturas";
+      return "entretenimientos";
     }
 
     function parsearM3U(texto, codigoPaisForzado = "") {
@@ -550,8 +557,8 @@
       let metaActual = "";
       let grupoActual = "";
 
-      for (let i = 0; i < lineas.length; i++) {
-        const linea = lineas[i].trim();
+      for (const raw of lineas) {
+        const linea = raw.trim();
         if (!linea) continue;
         if (linea.startsWith("#EXTINF")) {
           metaActual = linea;
@@ -567,7 +574,7 @@
               const cCode = mCountry ? mCountry[1].toLowerCase() : "";
               if (PAISES[cCode]) paisKey = cCode;
             }
-            const paisNombre = paisKey && PAISES[paisKey] ? PAISES[paisKey].nombre : "Latino / Internacional (Sin inglés)";
+            const paisNombre = paisKey && PAISES[paisKey] ? PAISES[paisKey].nombre : "Latino";
             encontrados.push({
               nombre: nombreActual || "Canal IPTV",
               paisKey: paisKey || "lat",
@@ -587,38 +594,22 @@
 
     async function cargarTodasLasListas() {
       const estado = document.getElementById("estadoBuscador");
-      estado.textContent = "⏳ Descargando canales de Sudamérica, México, Centroamérica, España y Deportes (filtrando inglés)...";
-
+      estado.textContent = "⏳ Cargando canales sin inglés...";
       const mapaUnicos = new Map();
-      const tareas = [];
-
-      Object.entries(PAISES).forEach(([code, info]) => {
-        tareas.push(
-          fetch(info.url)
-            .then(r => r.ok ? r.text() : "")
-            .then(txt => parsearM3U(txt, code))
-            .catch(() => [])
-        );
-      });
-
-      LISTAS_EXTRA_CATEGORIAS.forEach(url => {
-        tareas.push(
-          fetch(url)
-            .then(r => r.ok ? r.text() : "")
-            .then(txt => parsearM3U(txt, ""))
-            .catch(() => [])
-        );
-      });
-
+      const tareas = [
+        ...Object.entries(PAISES).map(([code, info]) =>
+          fetch(info.url).then(r => r.ok ? r.text() : "").then(txt => parsearM3U(txt, code)).catch(() => [])
+        ),
+        ...LISTAS_EXTRA_CATEGORIAS.map(url =>
+          fetch(url).then(r => r.ok ? r.text() : "").then(txt => parsearM3U(txt, "")).catch(() => [])
+        )
+      ];
       const resultados = await Promise.all(tareas);
       resultados.flat().forEach(canal => {
-        if (!mapaUnicos.has(canal.url)) {
-          mapaUnicos.set(canal.url, canal);
-        }
+        if (!mapaUnicos.has(canal.url)) mapaUnicos.set(canal.url, canal);
       });
-
       catalogoCanales = Array.from(mapaUnicos.values());
-      estado.textContent = `✅ ${catalogoCanales.length} canales cargados sin inglés (Sudamérica, México, Centroamérica, España y categorías).`;
+      estado.textContent = `✅ ${catalogoCanales.length} canales cargados.`;
       filtrarYMostrar();
     }
 
@@ -630,38 +621,34 @@
       const filtrados = catalogoCanales.filter(c => {
         if (paisSel !== "ALL" && c.paisKey !== paisSel) return false;
         if (catSel !== "all" && c.categoria !== catSel) return false;
-        if (q) {
-          const blob = `${c.nombre} ${c.paisNombre} ${c.grupo} ${c.categoria}`.toLowerCase();
-          if (!blob.includes(q)) return false;
-        }
+        if (q && !`${c.nombre} ${c.paisNombre} ${c.grupo} ${c.categoria}`.toLowerCase().includes(q)) return false;
         return true;
       });
 
-      document.getElementById("contadorResultados").textContent = `${filtrados.length} canales`;
+      document.getElementById("contadorResultados").textContent = `${filtrados.length}`;
       const cont = document.getElementById("listaResultados");
       cont.innerHTML = "";
 
-      if (filtrados.length === 0) {
-        cont.innerHTML = `<div style="color:var(--muted);font-size:0.85rem;padding:10px;">No hay resultados con ese filtro. Prueba cambiar país a <b>Todos los países</b> o pulsa <b>Cargar / Actualizar Canales</b>.</div>`;
-        return;
-      }
-
-      filtrados.slice(0, 180).forEach(canal => {
+      filtrados.slice(0, 120).forEach(canal => {
         const div = document.createElement("div");
         div.className = "item";
         div.innerHTML = `
-          <div class="item-info">
-            <div class="item-title">${escapeHtml(canal.nombre)}</div>
-            <div class="item-meta">🌍 ${escapeHtml(canal.paisNombre)} • 📂 ${escapeHtml(canal.categoria.toUpperCase())}</div>
-            <div class="item-url">${escapeHtml(canal.url)}</div>
-          </div>
+          <div class="item-title">${escapeHtml(canal.nombre)}</div>
+          <div class="item-meta">${escapeHtml(canal.paisNombre)} • ${escapeHtml(canal.categoria)}</div>
+          <div class="item-url">${escapeHtml(canal.url)}</div>
           <div class="item-actions">
             <button type="button" class="sec btn-play">▶ Probar</button>
-            <button type="button" class="ok btn-use">+ Acortar</button>
+            <button type="button" class="ok btn-use">+ Panel</button>
           </div>
         `;
-        div.querySelector(".btn-play").onclick = () => reproducirPreview(canal.url);
-        div.querySelector(".btn-use").onclick = () => cargarEnFormulario(canal);
+        div.querySelector(".btn-play").onclick = () => {
+          reproducirPreview(canal.url);
+          activarTab("panel");
+        };
+        div.querySelector(".btn-use").onclick = () => {
+          cargarEnFormulario(canal);
+          activarTab("panel");
+        };
         cont.appendChild(div);
       });
     }
@@ -672,7 +659,7 @@
         hlsInstance.destroy();
         hlsInstance = null;
       }
-      if (Hls.isSupported() && /\.m3u8/i.test(url)) {
+      if (window.Hls && Hls.isSupported() && /\.m3u8/i.test(url)) {
         hlsInstance = new Hls();
         hlsInstance.loadSource(url);
         hlsInstance.attachMedia(video);
@@ -692,7 +679,7 @@
 
     function cargarEnFormulario(canal) {
       document.getElementById("canalNombre").value = canal.nombre || "";
-      document.getElementById("canalCatGuardar").value = canal.categoria || "otros";
+      document.getElementById("canalCatGuardar").value = canal.categoria || "entretenimientos";
       document.getElementById("canalPaisGuardar").value = canal.paisNombre || "";
       document.getElementById("canalUrl").value = canal.url || "";
       document.getElementById("canalCodigo").value = siguienteCodigoDisponible();
@@ -714,6 +701,7 @@
     function renderGuardados() {
       const cont = document.getElementById("listaGuardados");
       document.getElementById("totalGuardados").textContent = canalesGuardados.length;
+      document.getElementById("totalGuardadosTab").textContent = canalesGuardados.length;
       cont.innerHTML = "";
       canalesGuardados
         .slice()
@@ -722,29 +710,31 @@
           const div = document.createElement("div");
           div.className = "item";
           div.innerHTML = `
-            <div class="item-info">
-              <div class="item-title">#${escapeHtml(item.codigo)} • ${escapeHtml(item.nombre)} <span style="color:var(--accent);font-size:0.78rem;">[${escapeHtml(item.password)}]</span></div>
-              <div class="item-meta">🌍 ${escapeHtml(item.pais || "Latino")} • 📂 ${escapeHtml(item.categoria || "otros")}</div>
-            </div>
+            <div class="item-title">#${escapeHtml(item.codigo)} • ${escapeHtml(item.nombre)} [${escapeHtml(item.password)}]</div>
+            <div class="item-meta">${escapeHtml(item.pais || "Latino")} • ${escapeHtml(item.categoria || "entretenimientos")}</div>
             <div class="item-actions">
               <button type="button" class="sec btn-edit">✏️</button>
-              <button type="button" class="sec btn-p">▶</button>
+              <button type="button" class="ok btn-send">📺 TV</button>
               <button type="button" class="danger btn-del">🗑</button>
             </div>
           `;
           div.querySelector(".btn-edit").onclick = () => {
             document.getElementById("canalNombre").value = item.nombre;
-            document.getElementById("canalCatGuardar").value = item.categoria || "otros";
+            document.getElementById("canalCatGuardar").value = item.categoria || "entretenimientos";
             document.getElementById("canalPaisGuardar").value = item.pais || "";
             document.getElementById("canalCodigo").value = item.codigo;
             document.getElementById("canalPassword").value = item.password;
             document.getElementById("canalUrl").value = item.url;
             actualizarEnlaceCortoPreview();
+            activarTab("panel");
           };
-          div.querySelector(".btn-p").onclick = () => reproducirPreview(item.url);
+          div.querySelector(".btn-send").onclick = () => {
+            sincronizarConAppTv(item, "REPRODUCIR");
+            window.location.href = `${APP_TV_URL}?canal=${encodeURIComponent(item.codigo)}`;
+          };
           div.querySelector(".btn-del").onclick = () => {
             canalesGuardados = canalesGuardados.filter(x => String(x.codigo) !== String(item.codigo));
-            salvarGuardados();
+            salvarGuardados(item, "ELIMINAR");
           };
           cont.appendChild(div);
         });
@@ -758,12 +748,17 @@
         .replace(/"/g, "&quot;");
     }
 
-    // Eventos UI
+    function activarTab(nombreTab) {
+      document.querySelectorAll(".tab-btn").forEach(b => b.classList.toggle("active", b.dataset.tab === nombreTab));
+      document.querySelectorAll(".panel").forEach(p => p.classList.toggle("active", p.id === `tab-${nombreTab}`));
+    }
+
+    document.querySelectorAll(".tab-btn").forEach(btn => {
+      btn.onclick = () => activarTab(btn.dataset.tab);
+    });
+
     document.getElementById("btnCargarListas").onclick = cargarTodasLasListas;
-    document.getElementById("filtroPais").onchange = (e) => {
-      document.querySelectorAll("#chipsPaises .chip").forEach(ch => ch.classList.toggle("active", ch.dataset.pais === e.target.value));
-      filtrarYMostrar();
-    };
+    document.getElementById("filtroPais").onchange = filtrarYMostrar;
     document.getElementById("filtroCategoria").onchange = (e) => {
       document.querySelectorAll("#chipsCategorias .chip").forEach(ch => ch.classList.toggle("active", ch.dataset.cat === e.target.value));
       filtrarYMostrar();
@@ -775,15 +770,6 @@
         document.querySelectorAll("#chipsCategorias .chip").forEach(c => c.classList.remove("active"));
         chip.classList.add("active");
         document.getElementById("filtroCategoria").value = chip.dataset.cat;
-        filtrarYMostrar();
-      };
-    });
-
-    document.querySelectorAll("#chipsPaises .chip").forEach(chip => {
-      chip.onclick = () => {
-        document.querySelectorAll("#chipsPaises .chip").forEach(c => c.classList.remove("active"));
-        chip.classList.add("active");
-        document.getElementById("filtroPais").value = chip.dataset.pais;
         filtrarYMostrar();
       };
     });
@@ -801,64 +787,52 @@
       const nombre = document.getElementById("canalNombre").value.trim();
       const categoria = document.getElementById("canalCatGuardar").value;
       const pais = document.getElementById("canalPaisGuardar").value.trim() || "Latino";
-      const codigo = (document.getElementById("canalCodigo").value.trim().replace(/\D/g, "")) || siguienteCodigoDisponible();
+      const codigo = document.getElementById("canalCodigo").value.trim().replace(/\D/g, "") || siguienteCodigoDisponible();
       let password = document.getElementById("canalPassword").value.trim().toUpperCase().replace(/[^A-Z0-9]/g, "").slice(0, 6);
       if (password.length < 6) password = generarClave6();
       const url = document.getElementById("canalUrl").value.trim();
 
       if (!nombre || !/^https?:\/\//i.test(url)) {
-        alert("Pon un nombre de canal y un enlace válido (http:// o https://).");
+        alert("Pon un nombre y un enlace válido (http:// o https://).");
         return;
       }
 
-      const idx = canalesGuardados.findIndex(x => String(x.codigo) === String(codigo));
       const nuevo = { codigo, nombre, categoria, pais, password, url };
+      const idx = canalesGuardados.findIndex(x => String(x.codigo) === String(codigo));
       if (idx >= 0) canalesGuardados[idx] = nuevo;
       else canalesGuardados.push(nuevo);
 
-      salvarGuardados();
+      salvarGuardados(nuevo, "GUARDAR");
       actualizarEnlaceCortoPreview();
+      alert("Guardado y sincronizado con app_dnplus_tv.html");
+    };
+
+    document.getElementById("btnEnviarApp").onclick = () => {
+      const codigo = document.getElementById("canalCodigo").value.trim().replace(/\D/g, "") || "1";
+      const actual = canalesGuardados.find(x => String(x.codigo) === String(codigo)) || null;
+      sincronizarConAppTv(actual, "REPRODUCIR");
+      window.location.href = `${APP_TV_URL}?canal=${encodeURIComponent(codigo)}`;
+    };
+
+    document.getElementById("btnSyncTodoApp").onclick = () => {
+      sincronizarConAppTv(null, "SYNC_LISTA");
+      alert("Lista sincronizada con app_dnplus_tv.html");
     };
 
     document.getElementById("btnCopiarCorto").onclick = () => {
       const txt = document.getElementById("enlaceAcortadoPreview").textContent;
-      navigator.clipboard.writeText(txt);
+      navigator.clipboard?.writeText(txt).catch(() => {});
       alert("Enlace corto copiado:\n" + txt);
     };
 
     document.getElementById("btnCopiarTvJson").onclick = () => {
-      const salida = {};
-      canalesGuardados
-        .slice()
-        .sort((a, b) => Number(a.codigo) - Number(b.codigo))
-        .forEach(item => {
-          salida[String(item.codigo)] = {
-            password: item.password,
-            url: item.url
-          };
-        });
-      const jsonStr = JSON.stringify(salida, null, 2);
-      navigator.clipboard.writeText(jsonStr);
-      alert("tv.json copiado al portapapeles. Ya puedes pegarlo en tu archivo tv.json de GitHub.");
-    };
-
-    document.getElementById("btnExportarApp").onclick = () => {
-      const lista = canalesGuardados.map(item => {
-        const slug = item.nombre.trim().replace(/[^A-Za-z0-9_-]+/g, "_");
-        return {
-          nombre: item.nombre,
-          categoria: item.categoria,
-          pais: item.pais,
-          url: `http://dnplustv.nd/${slug}/${item.password}/${item.codigo}`
-        };
-      });
-      const jsonStr = JSON.stringify(lista, null, 2);
-      navigator.clipboard.writeText(jsonStr);
-      alert("Lista con enlaces acortados copiada para tu app.");
+      const jsonStr = JSON.stringify(construirMapaTvJson(), null, 2);
+      navigator.clipboard?.writeText(jsonStr).catch(() => {});
+      alert("tv.json copiado al portapapeles.");
     };
 
     document.getElementById("btnImportarJson").onclick = () => {
-      const pegado = prompt("Pega aquí el contenido de tu tv.json actual:");
+      const pegado = prompt("Pega aquí el contenido de tu tv.json:");
       if (!pegado) return;
       try {
         const obj = JSON.parse(pegado);
@@ -868,28 +842,31 @@
             if (existente) {
               existente.password = val.password || existente.password;
               existente.url = val.url;
+              if (val.nombre) existente.nombre = val.nombre;
+              if (val.categoria) existente.categoria = val.categoria;
+              if (val.pais) existente.pais = val.pais;
             } else {
               canalesGuardados.push({
                 codigo: String(cod),
-                nombre: `Canal ${cod}`,
-                categoria: "otros",
-                pais: "Latino",
+                nombre: val.nombre || `Canal ${cod}`,
+                categoria: val.categoria || "entretenimientos",
+                pais: val.pais || "Latino",
                 password: val.password || generarClave6(),
                 url: val.url
               });
             }
           }
         });
-        salvarGuardados();
-        alert("tv.json importado con éxito.");
-      } catch (e) {
+        salvarGuardados(null, "IMPORTAR_JSON");
+        alert("tv.json importado y sincronizado.");
+      } catch (_e) {
         alert("El JSON pegado no es válido.");
       }
     };
 
     renderGuardados();
     actualizarEnlaceCortoPreview();
-    cargarTodasLasListas();
+    sincronizarConAppTv(null, "INIT");
   </script>
 </body>
 </html>
